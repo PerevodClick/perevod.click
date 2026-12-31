@@ -213,7 +213,22 @@ nav.querySelectorAll('a').forEach(x=>x.onclick=()=>nav.classList.remove('open'))
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')nav.classList.remove('open');
 });
+  $('clearCalc').onclick=()=>{
+  fill(a,b,0,1);
+  fill(src,dst,0,1);
 
+  pages.value='';
+
+  $('cryptoArea').hidden=true;
+  $('cryptoValues').innerHTML='';
+
+  $('price').textContent='$—';
+  $('calcHint').textContent=msg.choose;
+
+  sync();
+};
+
+  
 $('year').textContent=new Date().getFullYear();
 
 window.addEventListener('scroll',()=>$('toTop').style.display=scrollY>450?'block':'none');
