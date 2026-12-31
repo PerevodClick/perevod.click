@@ -1,0 +1,1 @@
+window.PC_LANGUAGES=['Russian','English','Ukrainian','Belarusian','Georgian','Uzbek','Kazakh','Norwegian (Bokmål)'];
