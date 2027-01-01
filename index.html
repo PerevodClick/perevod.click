@@ -1,15 +1,42 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Perevod.click</title>
-    <script>const s=localStorage.getItem('pc-language');const l=s==='ru'||(!s&&navigator.language.toLowerCase().startsWith('ru'))?'ru':'en';location.replace('./'+l+'/');</script>
-    <noscript>
-      <meta http-equiv="refresh" content="0;url=./en/">
-    </noscript>
-  </head>
-  <body>
-    <a href="./ru/">Русская версия</a> · <a href="./en/">English</a>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>Perevod.click</title>
+
+  <script>
+    (function () {
+      var savedLanguage = null;
+
+      try {
+        savedLanguage = localStorage.getItem('pc-language');
+      } catch (error) {
+        // Storage may be unavailable; use the browser language instead.
+      }
+
+      var browserLanguage =
+        (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+
+      var language =
+        savedLanguage === 'ru' || savedLanguage === 'en'
+          ? savedLanguage
+          : browserLanguage.startsWith('ru')
+            ? 'ru'
+            : 'en';
+
+      window.location.replace('./' + language + '/');
+    })();
+  </script>
+
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=./en/">
+  </noscript>
+</head>
+<body>
+  <p>Choose your language / Выберите язык:</p>
+  <p><a href="./ru/">Русская версия</a> · <a href="./en/">English</a></p>
+</body>
 </html>
