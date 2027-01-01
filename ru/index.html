@@ -1,27 +1,40 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>Perevod.click — Письменный перевод документов с сертификатом переводчика</title>
+
 <meta name="description" content="Письменный перевод документов с сертификатом переводчика. Восемь языков и понятный предварительный расчёт стоимости.">
+
 <link rel="canonical" href="https://perevod.click/ru/">
 <link rel="alternate" hreflang="ru" href="https://perevod.click/ru/">
 <link rel="alternate" hreflang="en" href="https://perevod.click/en/">
 <link rel="alternate" hreflang="x-default" href="https://perevod.click/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://perevod.click/ru/">
 <meta property="og:title" content="Perevod.click — Переводы без границ">
+<meta property="og:description" content="Письменный перевод документов с сертификатом переводчика. Восемь языков и предварительный расчёт стоимости.">
+<meta property="og:locale" content="ru_RU">
+
 <link rel="icon" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../css/style.css">
 <script defer src="../js/translations.js"></script>
 <script defer src="../js/main.js"></script>
 </head>
+
 <body data-lang="ru">
 
 <header>
 <div class="bar">
 <a class="brand" href="#top"><b>╱╱╱</b> Perevod<span>.</span>click</a>
-<button id="menuToggle" aria-expanded="false">МЕНЮ ☰</button>
-<nav id="nav">
+
+<button id="menuToggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню">МЕНЮ ☰</button>
+
+<nav id="nav" aria-label="Основная навигация">
 <a href="#directions">НАПРАВЛЕНИЯ</a>
 <a href="#calculator">КАЛЬКУЛЯТОР</a>
 <a href="#service">УСЛУГА</a>
@@ -42,12 +55,14 @@
 <h1>Переводы<br><i>без границ.</i></h1>
 <p class="lead">Письменный перевод документов с сертификатом переводчика. Понятные условия, предварительный расчёт и прямое общение по электронной почте.</p>
 <a class="btn" href="#calculator">ЗАКАЗАТЬ ПЕРЕВОД ↗</a>
+
 <div class="facts">
 <div><b>27</b><small>лет опыта</small></div>
 <div><b>4,000+</b><small>выполненных заказов</small></div>
 <div><b>8</b><small>языков</small></div>
 </div>
 </div>
+
 <div class="art">
 <div class="sheet">
 <small>PC / ПЕРЕВОД</small>
@@ -66,16 +81,20 @@
 <label>01 / ЯЗЫКОВЫЕ НАПРАВЛЕНИЯ</label>
 <h2>Выберите <i>языковую пару.</i></h2>
 <p>Доступны все 56 направлений перевода между восемью поддерживаемыми языками.</p>
+
 <div class="panel pair">
 <div>
-<label>С ЯЗЫКА</label>
+<label for="sourceLang">С ЯЗЫКА</label>
 <select id="sourceLang"></select>
 </div>
-<button id="swapLanguages" aria-label="Поменять языки местами">⇄</button>
+
+<button id="swapLanguages" type="button" aria-label="Поменять языки местами">⇄</button>
+
 <div>
-<label>НА ЯЗЫК</label>
+<label for="targetLang">НА ЯЗЫК</label>
 <select id="targetLang"></select>
 </div>
+
 <p id="directionStatus">Выберите языковую пару для расчёта.</p>
 </div>
 </section>
@@ -88,18 +107,22 @@
 
 <div class="panel">
 <div class="fields">
+
 <div>
-<label>ИСХОДНЫЙ ЯЗЫК</label>
+<label for="calcSource">ИСХОДНЫЙ ЯЗЫК</label>
 <select id="calcSource"></select>
 </div>
+
 <div>
-<label>ЯЗЫК ПЕРЕВОДА</label>
+<label for="calcTarget">ЯЗЫК ПЕРЕВОДА</label>
 <select id="calcTarget"></select>
 </div>
+
 <div>
-<label>РАСЧЁТНЫЕ СТРАНИЦЫ</label>
+<label for="pageCount">РАСЧЁТНЫЕ СТРАНИЦЫ</label>
 <input id="pageCount" type="number" min="1" step="1" placeholder="например, 3">
 </div>
+
 </div>
 
 <div class="result">
@@ -108,6 +131,7 @@
 <strong id="price">$—</strong>
 <small id="calcHint">Выберите параметры для расчёта стоимости.</small>
 </div>
+
 <aside>
 <label>ФИКСИРОВАННЫЙ ТАРИФ</label>
 <b>$3.20</b>
@@ -123,7 +147,7 @@
 </div>
 
 <div class="bottom">
-<button class="btn ghost" id="clearCalc">ОЧИСТИТЬ</button>
+<button class="btn ghost" id="clearCalc" type="button">ОЧИСТИТЬ</button>
 <small>1 физическая страница A4 или 1 разворот из двух страниц = 1 расчётная страница.</small>
 </div>
 </div>
@@ -134,12 +158,13 @@
 <p>После открытия почтовой программы самостоятельно приложите PDF-документы.</p>
 </div>
 <a class="btn" id="orderButton" href="mailto:work@perevod.click">ЗАКАЗАТЬ ПЕРЕВОД ↗</a>
-<button class="btn outline" id="copyOrder">СКОПИРОВАТЬ ТЕКСТ ЗАКАЗА</button>
+<button class="btn outline" id="copyOrder" type="button">СКОПИРОВАТЬ ТЕКСТ ЗАКАЗА</button>
 </div>
 
 <p id="orderNotice" role="status" hidden></p>
+
 <div id="mailInstructions" hidden class="notice">
-<button id="closeNotice">×</button>
+<button id="closeNotice" type="button" aria-label="Закрыть уведомление">×</button>
 <b>Остался последний шаг</b>
 <p>Почтовая программа не может автоматически прикрепить файлы. Перед отправкой письма самостоятельно приложите PDF-документы.</p>
 </div>
@@ -152,6 +177,7 @@
 <label>03 / УСЛУГА</label>
 <h2>Профессиональный перевод.<br><i>Личная ответственность.</i></h2>
 <p>Одна услуга, которую дистанционно оказывает частный переводчик Константин.</p>
+
 <div class="cards">
 <article class="feature">
 <label>01</label>
@@ -159,22 +185,26 @@
 <p>Сертификат включён в стоимость перевода. Дополнительной платы за сертификат нет.</p>
 <b>$3.20 / расчётная страница</b>
 </article>
+
 <article>
 <label>02</label>
 <h3>Личные документы</h3>
 <p>Паспорта, удостоверения личности, свидетельства о рождении и браке, справки, выписки и другие личные документы.</p>
 </article>
+
 <article>
 <label>03</label>
 <h3>Документы об образовании</h3>
 <p>Дипломы, приложения, аттестаты, академические справки и образовательные сертификаты.</p>
 </article>
+
 <article>
 <label>04</label>
 <h3>Медицинские документы</h3>
 <p>Медицинские заключения, выписки, справки, результаты анализов и обследований. Перевод не является медицинской консультацией.</p>
 </article>
 </div>
+
 <div class="caution">
 <b>ВАЖНО</b>
 <p>Услуга не включает нотариальное или государственное заверение, апостилирование, легализацию и юридические консультации. Принятие перевода зависит от требований принимающей организации. Уточните их заранее.</p>
@@ -186,6 +216,7 @@
 <label>04 / КАК ЭТО РАБОТАЕТ</label>
 <h2>Восемь этапов. <i>Понятный процесс.</i></h2>
 <p>Всё взаимодействие проходит по электронной почте. Полный перевод вы получаете до оплаты, сертификат — после полной оплаты.</p>
+
 <ol class="steps">
 <li><b>01</b><h3>Отправьте документы</h3><p>Отправьте PDF-файлы на work@perevod.click.</p></li>
 <li><b>02</b><h3>Согласуйте условия</h3><p>Документы просматриваются, согласуются стоимость, сроки и условия.</p></li>
@@ -196,6 +227,7 @@
 <li><b>07</b><h3>Проверка оплаты</h3><p>Переводчик вручную проверяет поступление оплаты.</p></li>
 <li><b>08</b><h3>Получите сертификат</h3><p>После полной оплаты вы получаете сертификат на английском языке.</p></li>
 </ol>
+
 <div class="turn">
 <b>СТАНДАРТНЫЙ СРОК<br><strong>До 7 рабочих дней</strong></b>
 <p>Срок отсчитывается после получения всех необходимых документов и согласования стоимости и условий работы. Точный срок подтверждается по электронной почте.</p>
@@ -211,6 +243,7 @@
 <a class="btn" href="../assets/sample-certificate.pdf" target="_blank">ОТКРЫТЬ ОБРАЗЕЦ PDF ↗</a>
 <a href="../assets/sample-certificate.pdf" download>Скачать PDF ↓</a>
 </div>
+
 <div class="cert">
 <div class="watermark">SAMPLE</div>
 <b>Perevod<span>.</span>click</b>
@@ -236,6 +269,7 @@
 <section class="wrap section" id="faq">
 <label>07 / ВОПРОСЫ И ОТВЕТЫ</label>
 <h2>Ответы <i>на важные вопросы.</i></h2>
+
 <div class="faq">
 <details><summary>Сколько времени занимает перевод?</summary><p>Стандартный срок — до 7 рабочих дней. Точный срок подтверждается по электронной почте после согласования документов и условий.</p></details>
 <details><summary>Как рассчитывается стоимость?</summary><p>Тариф составляет $3.20 за расчётную страницу. Предварительная стоимость рассчитывается умножением тарифа на количество страниц. Итоговое количество страниц подтверждается после просмотра документов.</p></details>
@@ -270,47 +304,52 @@
 <p>Чтобы узнать стоимость или заказать перевод, отправьте документы и вопросы по электронной почте. Начнём с обсуждения условий.</p>
 <a class="btn" href="mailto:work@perevod.click">ЗАКАЗАТЬ ПЕРЕВОД ↗</a>
 </div>
+
 <div class="emails">
 <div>
 <small>ЗАКАЗЫ И ДОКУМЕНТЫ</small>
 <a href="mailto:work@perevod.click">work@perevod.click</a>
-<button data-copy="work@perevod.click">КОПИРОВАТЬ</button>
+<button type="button" data-copy="work@perevod.click">КОПИРОВАТЬ</button>
 </div>
 <div>
 <small>ОБЩИЕ ВОПРОСЫ</small>
 <a href="mailto:info@perevod.click">info@perevod.click</a>
-<button data-copy="info@perevod.click">КОПИРОВАТЬ</button>
+<button type="button" data-copy="info@perevod.click">КОПИРОВАТЬ</button>
 </div>
 <div>
 <small>ОТЗЫВЫ КЛИЕНТОВ</small>
 <a href="mailto:otzyv@perevod.click">otzyv@perevod.click</a>
-<button data-copy="otzyv@perevod.click">КОПИРОВАТЬ</button>
+<button type="button" data-copy="otzyv@perevod.click">КОПИРОВАТЬ</button>
 </div>
 <div>
 <small>ВОПРОСЫ О СЕРТИФИКАТАХ</small>
 <a href="mailto:certificate@perevod.click">certificate@perevod.click</a>
-<button data-copy="certificate@perevod.click">КОПИРОВАТЬ</button>
+<button type="button" data-copy="certificate@perevod.click">КОПИРОВАТЬ</button>
 </div>
 <p id="copyStatus" role="status"></p>
 </div>
 </div>
 </section>
+
 </main>
 
 <footer>
 <div class="wrap">
 <a class="brand" href="#top">Perevod<span>.</span>click</a>
 <p>Переводы без границ.</p>
+
 <div class="footemails">
 <a href="mailto:work@perevod.click">work@perevod.click</a>
 <a href="mailto:info@perevod.click">info@perevod.click</a>
 <a href="mailto:otzyv@perevod.click">otzyv@perevod.click</a>
 <a href="mailto:certificate@perevod.click">certificate@perevod.click</a>
 </div>
+
 <small>© <span id="year"></span> Perevod.click · <a href="../privacy/ru/">Конфиденциальность</a> · <a href="../ru/">RU</a> / <a href="../en/">EN</a></small>
 </div>
 </footer>
 
-<button id="toTop" aria-label="Наверх">↑</button>
+<button id="toTop" type="button" aria-label="Наверх">↑</button>
+
 </body>
 </html>
